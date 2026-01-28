@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Halveringsdikte Game</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1, h2 {
+            color: #2c3e50;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 10px 0;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        .screen {
+            display: none;
+        }
+        .screen.active {
+            display: block;
+        }
+        .question {
+            margin-bottom: 20px;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .option {
+            padding: 10px;
+            background-color: #ecf0f1;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .option:hover {
+            background-color: #d6eaf8;
+        }
+        .feedback {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            display: none;
+        }
+        .correct {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .incorrect {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        .hint {
+            background-color: #fff3cd;
+            color: #856404;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            display: none;
+        }
+        .nav-button {
+            display: inline-block;
+            margin-top: 20px;
+        }
+        #docentinfo-content {
+            display: none;
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #e8f4f8;
+            border-radius: 5px;
+        }
+        .reduced-motion {
+            transition: none !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen active">
+            <h1>Halveringsdikte Game</h1>
+            <p>Welkom bij het Halveringsdikte Game! Leer over halveringsdikte en het gebruik van logaritmes in de natuurkunde.</p>
+            <button id="start-button">Start</button>
+            <button id="docentinfo-button">Docent Informatie</button>
+            <div id="docentinfo-content">
+                <h3>Docent Informatie</h3>
+                <p><strong>Onderwerp:</strong> Halveringsdikte, rekenen met logaritmes (natuurkunde)</p>
+                <p><strong>Klas/Leeftijd/Niveau:</strong> Leerlingen van 17, VWO</p>
+                <p><strong>Methode:</strong> Natuurkunde Overal</p>
+                <p><strong>Bloom (primair):</strong> Hogere orde</p>
+                <p><strong>Veelvoorkomende misconcepten:</strong></p>
+                <ul>
+                    <li>Halveringsdikte is dezelfde voor alle materialen.</li>
+                    <li>Logaritmes zijn alleen nuttig voor wiskunde, niet voor natuurkunde.</li>
+                    <li>De intensiteit van straling neemt lineair af met de dikte van het materiaal.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Uitlegscherm -->
+        <div id="uitleg-screen" class="screen">
+            <h2>Uitleg</h2>
+            <p>Halveringsdikte is de dikte van een materiaal die nodig is om de intensiteit van straling te halveren. Dit concept is belangrijk in de natuurkunde en wordt vaak berekend met behulp van logaritmes.</p>
+            <p><strong>Formule:</strong> I = I0 * (1/2)^(x/d)</p>
+            <p>waarbij:</p>
+            <ul>
+                <li>I = intensiteit na het passeren van het materiaal</li>
+                <li>I0 = beginintensiteit</li>
+                <li>x = dikte van het materiaal</li>
+                <li>d = halveringsdikte</li>
+            </ul>
+            <p><strong>Voorbeeld:</strong> Stel, een materiaal heeft een halveringsdikte van 2 cm. Als de beginintensiteit 100 units is, wat is dan de dikte nodig om de intensiteit te reduceren tot 25 units?</p>
+            <p><strong>Oplossing:</strong> 25 = 100 * (1/2)^(x/2). Met logaritmes kunnen we dit oplossen: x = 4 cm.</p>
+            <button id="begin-button">Begin</button>
+        </div>
+
+        <!-- Level 1 Screen -->
+        <div id="level1-screen" class="screen">
+            <h2>Level 1: Makkelijk</h2>
+            <div class="question" data-level="1" data-question="1">
+                <p>Wat is de intensiteit in procenten na 2 cm als de beginintensiteit 100% is en de halveringsdikte 2 cm?</p>
+                <div class="options">
+                    <div class="option" data-answer="50">A) 50%</div>
+                    <div class="option" data-answer="25">B) 25%</div>
+                    <div class="option" data-answer="75">C) 75%</div>
+                    <div class="option" data-answer="100">D) 100%</div>
+                </div>
+                <div class="feedback"></div>
+                <div class="hint">Hint: Gebruik de formule I = I0 * (1/2)^(x/d).</div>
+            </div>
+            <div class="question" data-level="1" data-question="2" style="display: none;">
+                <p>Wat is de intensiteit na 4 cm?</p>
+                <div class="options">
+                    <div class="option" data-answer="25">A) 25 units</div>
+                    <div class="option" data-answer="50">B) 50 units</div>
+                    <div class="option" data-answer="75">C) 75 units</div>
+                    <div class="option" data-answer="100">D) 100 units</div>
+                </div>
+                <div class="feedback"></div>
+                <div class="hint">Hint: Gebruik de formule I = I0 * (1/2)^(x/d).</div>
+            </div>
+            <div class="question" data-level="1" data-question="3" style="display: none;">
+                <p>Wat is de intensiteit na 1 cm als de beginintensiteit 100 fotonen is en de halveringsdikte 1 cm?</p>
+                <div class="options">
+                    <div class="option" data-answer="50">A) 50 fotonen</div>
+                    <div class="option" data-answer="25">B) 25 fotonen</div>
+                    <div class="option" data-answer="75">C) 75 fotonen</div>
+                    <div class="option" data-answer="100">D) 100 fotonen</div>
+                </div>
+                <div class="feedback"></div>
+                <div class="hint">Hint: Gebruik de formule I = I0 * (1/2)^(x/d).</div>
+            </div>
+            <div class="question" data-level="1" data-question="4" style="display: none;">
+                <p>Wat is de intensiteit na 3 cm als de beginintensiteit 100 gamma-deeltjes is en de halveringsdikte 1 cm?</p>
+                <div class="options">
+                    <div class="option" data-answer="12.5">A) 12.5 gamma-deeltjes</div>
+                    <div class="option" data-answer="25">B) 25 gamma-deeltjes</div>
+                    <div class="option" data-answer="50">C) 50 gamma-deeltjes</div>
+                    <div class="option" data-answer="100">D) 100 gamma-deeltjes</div>
+                </div>
+                <div class="feedback"></div>
+                <div class="hint">Hint: Gebruik de formule I = I0 * (1/2)^(x/d).</div>
+            </div>
+            <button id="level1-next" class="nav-button" style="display: none;">Volgende Level</button>
+        </div>
+
+        <!-- Level 2 Screen -->
+        <div id="level2-screen" class="screen">
+            <h2>Level 2: Midden</h2>
+            <div class="question" data-level="2" data-question="1">
+                <p>Bereken de dikte nodig om de intensiteit te reduceren tot 12.5% met een halveringsdikte van 2 cm.</p>
+                <div class="options">
+                    <div class="option" data-answer="4">A) 4 cm</div>
+                    <div class="option" data-answer="6">B) 6 cm</div>
+                    <div class="option" data-answer="8">C) 8 cm</div>
+                    <div class="option" data-answer="10">D) 10 cm</div>
+                </div>
+                <div class="feedback"></div>
+                <div class="hint">Hint: Gebruik logaritmes om de vergelijking op te lossen.</div>
+            </div>
+            <div class="question" data-level="2" data-question="2" style="display: none;">
+                <p>Wat is de intensiteit na 6 cm als de beginintensiteit 100 gamma-deeltjes is en de halveringsdikte 2 cm?</p>
+                <div class="options">
+                    <div class="option" data-answer="12.5">A) 12.5 gamma-deeltjes</div>
+                    <div class="option" data-answer="25">B) 25 gamma-deeltjes</div>
+                    <div class="option" data-answer="50">C) 50 gamma-deeltjes</div>
+                    <div class="option" data-answer="100">D) 100 gamma-deeltjes</div>
+                </div>
+                <div class="feedback"></div>
+                <div class="hint">Hint: Gebruik de formule I = I0 * (1/2)^(x/d).</div>
+            </div>
+            <div class="question" data-level="2" data-question="3" style="display: none;">
+                <p>Bereken de dikte nodig om de intensiteit te reduceren tot 25 fotonen met een halveringsdikte van 3 cm.</p>
+                <div class="options">
+                    <div class="option" data-answer="6">A) 6 cm</div>
+                    <div class="option" data-answer="9">B) 9 cm</div>
+                    <div class="option" data-answer="12">C) 12 cm</div>
+                    <div class="option" data-answer="15">D) 15 cm</div>
+                </div>
+                <div class="feedback"></div>
+                <div class="hint">Hint: Gebruik logaritmes om de vergelijking op te lossen.</div>
+            </div>
+            <div class="question" data-level="2" data-question="4" style="display: none;">
+                <p>Wat is de intensiteit na 9 cm als de beginintensiteit 200 fotonen is en de halveringsdikte 3 cm?</p>
+                <div class="options">
+                    <div class="option" data-answer="25">A) 25 fotonen</div>
+                    <div class="option" data-answer="50">B) 50 fotonen</div>
+                    <div class="option" data-answer="75">C) 75 fotonen</div>
+                    <div class="option" data-answer="100">D) 100 fotonen</div>
+                </div>
+                <div class="feedback"></div>
+                <div class="hint">Hint: Gebruik de formule I = I0 * (1/2)^(x/d).</div>
+            </div>
+            <button id="level2-next" class="nav-button" style="display: none;">Volgende Level</button>
+        </div>
+
+        <!-- Level 3 Screen -->
+        <div id="level3-screen" class="screen">
+            <h2>Level 3: Moeilijk</h2>
+            <div class="question" data-level="3" data-question="1">
+                <p>Een materiaal heeft een halveringsdikte van 3 cm. Wat is de intensiteit na 9 cm als de beginintensiteit 200 gamma-deeltjes is?</p>
+                <div class="options">
+                    <div class="option" data-answer="25">A) 25 gamma-deeltjes</div>
+                    <div class="option" data-answer="50">B) 50 gamma-deeltjes</div>
+                    <div class="option" data-answer="75">C) 75 gamma-deeltjes</div>
+                    <div class="option" data-answer="100">D) 100 gamma-deeltjes</div>
+                </div>
+                <div class="feedback"></div>
+                <div class="hint">Hint: Gebruik de formule I = I0 * (1/2)^(x/d).</div>
+            </div>
+            <div class="question" data-level="3" data-question="2" style="display: none;">
+                <p>Bereken de dikte nodig om de intensiteit te reduceren tot 50 gamma-deeltjes met een halveringsdikte van 4 cm en een beginintensiteit van 800 gamma-deeltjes.</p>
+                <div class="options">
+                    <div class="option" data-answer="8">A) 8 cm</div>
+                    <div class="option" data-answer="12">B) 12 cm</div>
+                    <div class="option" data-answer="16">C) 16 cm</div>
+                    <div class="option" data-answer="20">D) 20 cm</div>
+                </div>
+                <div class="feedback"></div>
+                <div class="hint">Hint: Gebruik logaritmes om de vergelijking op te lossen.</div>
+            </div>
+            <div class="question" data-level="3" data-question="3" style="display: none;">
+                <p>Wat is de intensiteit na 5 cm als de beginintensiteit 100 fotonen is en de halveringsdikte 2 cm?</p>
+                <div class="options">
+                    <div class="option" data-answer="31.25">A) 31.25 fotonen</div>
+                    <div class="option" data-answer="25">B) 25 fotonen</div>
+                    <div class="option" data-answer="35">C) 35 fotonen</div>
+                    <div class="option" data-answer="40">D) 40 fotonen</div>
+                </div>
+                <div class="feedback"></div>
+                <div class="hint">Hint: Gebruik de formule I = I0 * (1/2)^(x/d).</div>
+            </div>
+            <div class="question" data-level="3" data-question="4" style="display: none;">
+                <p>Bereken de dikte nodig om de intensiteit te reduceren tot 30% met een halveringsdikte van 2 cm en een beginintensiteit van 100%.</p>
+                <div class="options">
+                    <div class="option" data-answer="3.5">A) 3.5 cm</div>
+                    <div class="option" data-answer="4">B) 4 cm</div>
+                    <div class="option" data-answer="4.5">C) 4.5 cm</div>
+                    <div class="option" data-answer="5">D) 5 cm</div>
+                </div>
+                <div class="feedback"></div>
+                <div class="hint">Hint: Gebruik logaritmes om de vergelijking op te lossen.</div>
+            </div>
+            <button id="level3-next" class="nav-button" style="display: none;">Ga naar Eindtoets</button>
+        </div>
+
+        <!-- Eindtoets Screen -->
+        <div id="eindtoets-screen" class="screen">
+            <h2>Eindtoets</h2>
+            <div class="question" data-level="eindtoets" data-question="1">
+                <p>Wat is de intensiteit na 4 cm als de beginintensiteit 100 gamma-deeltjes is en de halveringsdikte 1 cm?</p>
+                <div class="options">
+                    <div class="option" data-answer="6.25">A) 6.25 gamma-deeltjes</div>
+                    <div class="option" data-answer="12.5">B) 12.5 gamma-deeltjes</div>
+                    <div class="option" data-answer="25">C) 25 gamma-deeltjes</div>
+                    <div class="option" data-answer="50">D) 50 gamma-deeltjes</div>
+                </div>
+                <div class="feedback"></div>
+                <div class="hint">Hint: Gebruik de formule I = I0 * (1/2)^(x/d).</div>
+            </div>
+            <div class="question" data-level="eindtoets" data-question="2" style="display: none;">
+                <p>Bereken de dikte nodig om de intensiteit te reduceren tot 25 fotonen met een halveringsdikte van 2 cm en een beginintensiteit van 200 fotonen.</p>
+                <div class="options">
+                    <div class="option" data-answer="4">A) 4 cm</div>
+                    <div class="option" data-answer="6">B) 6 cm</div>
+                    <div class="option" data-answer="8">C) 8 cm</div>
+                    <div class="option" data-answer="10">D) 10 cm</div>
+                </div>
+                <div class="feedback"></div>
+                <div class="hint">Hint: Gebruik logaritmes om de vergelijking op te lossen.</div>
+            </div>
+            <div class="question" data-level="eindtoets" data-question="3" style="display: none;">
+                <p>Wat is de intensiteit na 6 cm als de beginintensiteit 100 fotonen is en de halveringsdikte 3 cm?</p>
+                <div class="options">
+                    <div class="option" data-answer="12.5">A) 12.5 fotonen</div>
+                    <div class="option" data-answer="25">B) 25 fotonen</div>
+                    <div class="option" data-answer="50">C) 50 fotonen</div>
+                    <div class="option" data-answer="100">D) 100 fotonen</div>
+                </div>
+                <div class="feedback"></div>
+                <div class="hint">Hint: Gebruik de formule I = I0 * (1/2)^(x/d).</div>
+            </div>
+            <div class="question" data-level="eindtoets" data-question="4" style="display: none;">
+                <p>Bereken de dikte nodig om de intensiteit te reduceren tot 1/8 van de beginintensiteit met een halveringsdikte van 4 cm.</p>
+                <div class="options">
+                    <div class="option" data-answer="12">A) 12 cm</div>
+                    <div class="option" data-answer="16">B) 16 cm</div>
+                    <div class="option" data-answer="20">C) 20 cm</div>
+                    <div class="option" data-answer="24">D) 24 cm</div>
+                </div>
+                <div class="feedback"></div>
+                <div class="hint">Hint: Gebruik logaritmes om de vergelijking op te lossen.</div>
+            </div>
+            <div class="question" data-level="eindtoets" data-question="5" style="display: none;">
+                <p>Wat is de intensiteit na 10 cm als de beginintensiteit 100 gamma-deeltjes is en de halveringsdikte 2 cm?</p>
+                <div class="options">
+                    <div class="option" data-answer="7.8125">A) 7.8125 gamma-deeltjes</div>
+                    <div class="option" data-answer="15.625">B) 15.625 gamma-deeltjes</div>
+                    <div class="option" data-answer="31.25">C) 31.25 gamma-deeltjes</div>
+                    <div class="option" data-answer="62.5">D) 62.5 gamma-deeltjes</div>
+                </div>
+                <div class="feedback"></div>
+                <div class="hint">Hint: Gebruik de formule I = I0 * (1/2)^(x/d).</div>
+            </div>
+            <button id="eindtoets-next" class="nav-button" style="display: none;">Bekijk Resultaat</button>
+        </div>
+
+        <!-- Resultaat Screen -->
+        <div id="resultaat-screen" class="screen">
+            <h2>Resultaat</h2>
+            <p id="score-text"></p>
+            <p id="advies-text"></p>
+            <button id="restart-button">Opnieuw Spelen</button>
+        </div>
+    </div>
+
+    <script>
+        // Game state
+        let currentScreen = 'start';
+        let currentLevel = 1;
+        let currentQuestion = 1;
+        let score = 0;
+        let incorrectAnswers = 0;
+
+        // DOM elements
+        const startButton = document.getElementById('start-button');
+        const beginButton = document.getElementById('begin-button');
+        const level1NextButton = document.getElementById('level1-next');
+        const level2NextButton = document.getElementById('level2-next');
+        const level3NextButton = document.getElementById('level3-next');
+        const eindtoetsNextButton = document.getElementById('eindtoets-next');
+        const restartButton = document.getElementById('restart-button');
+        const docentinfoButton = document.getElementById('docentinfo-button');
+        const docentinfoContent = document.getElementById('docentinfo-content');
+
+        // Event listeners
+        startButton.addEventListener('click', () => {
+            document.getElementById('start-screen').classList.remove('active');
+            document.getElementById('uitleg-screen').classList.add('active');
+            currentScreen = 'uitleg';
+        });
+
+        beginButton.addEventListener('click', () => {
+            document.getElementById('uitleg-screen').classList.remove('active');
+            document.getElementById('level1-screen').classList.add('active');
+            currentScreen = 'level1';
+            currentLevel = 1;
+            currentQuestion = 1;
+            score = 0;
+            incorrectAnswers = 0;
+        });
+
+        level1NextButton.addEventListener('click', () => {
+            document.getElementById('level1-screen').classList.remove('active');
+            document.getElementById('level2-screen').classList.add('active');
+            currentScreen = 'level2';
+            currentLevel = 2;
+            currentQuestion = 1;
+        });
+
+        level2NextButton.addEventListener('click', () => {
+            document.getElementById('level2-screen').classList.remove('active');
+            document.getElementById('level3-screen').classList.add('active');
+            currentScreen = 'level3';
+            currentLevel = 3;
+            currentQuestion = 1;
+        });
+
+        level3NextButton.addEventListener('click', () => {
+            document.getElementById('level3-screen').classList.remove('active');
+            document.getElementById('eindtoets-screen').classList.add('active');
+            currentScreen = 'eindtoets';
+            currentLevel = 'eindtoets';
+            currentQuestion = 1;
+        });
+
+        eindtoetsNextButton.addEventListener('click', () => {
+            document.getElementById('eindtoets-screen').classList.remove('active');
+            document.getElementById('resultaat-screen').classList.add('active');
+            currentScreen = 'resultaat';
+            showResult();
+        });
+
+        restartButton.addEventListener('click', () => {
+            document.getElementById('resultaat-screen').classList.remove('active');
+            document.getElementById('start-screen').classList.add('active');
+            currentScreen = 'start';
+        });
+
+        docentinfoButton.addEventListener('click', () => {
+            docentinfoContent.style.display = docentinfoContent.style.display === 'none' ? 'block' : 'none';
+        });
+
+        // Option click handler
+        document.querySelectorAll('.option').forEach(option => {
+            option.addEventListener('click', function() {
+                const questionDiv = this.closest('.question');
+                const level = questionDiv.dataset.level;
+                const question = questionDiv.dataset.question;
+                const answer = this.dataset.answer;
+                const correctAnswer = getCorrectAnswer(level, question);
+
+                const feedbackDiv = questionDiv.querySelector('.feedback');
+                const hintDiv = questionDiv.querySelector('.hint');
+
+                if (answer == correctAnswer) {
+                    feedbackDiv.textContent = 'Correct!';
+                    feedbackDiv.className = 'feedback correct';
+                    feedbackDiv.style.display = 'block';
+                    score++;
+                    incorrectAnswers = 0;
+                } else {
+                    feedbackDiv.textContent = `Incorrect. Het correcte antwoord is ${correctAnswer}.`;
+                    feedbackDiv.className = 'feedback incorrect';
+                    feedbackDiv.style.display = 'block';
+                    incorrectAnswers++;
+                    if (incorrectAnswers >= 2) {
+                        hintDiv.style.display = 'block';
+                    }
+                }
+
+                // Disable options after selection
+                const options = questionDiv.querySelectorAll('.option');
+                options.forEach(opt => {
+                    opt.style.pointerEvents = 'none';
+                });
+
+                // Show next button if last question
+                if (currentQuestion == 4 && currentLevel != 'eindtoets') {
+                    document.getElementById(`${currentScreen}-next`).style.display = 'inline-block';
+                } else if (currentQuestion < 4 && currentLevel != 'eindtoets') {
+                    setTimeout(() => {
+                        questionDiv.style.display = 'none';
+                        currentQuestion++;
+                        document.querySelector(`.question[data-level="${level}"][data-question="${currentQuestion}"]`).style.display = 'block';
+                    }, 1000);
+                } else if (currentLevel == 'eindtoets' && currentQuestion < 5) {
+                    setTimeout(() => {
+                        questionDiv.style.display = 'none';
+                        currentQuestion++;
+                        document.querySelector(`.question[data-level="${level}"][data-question="${currentQuestion}"]`).style.display = 'block';
+                    }, 1000);
+                } else if (currentLevel == 'eindtoets' && currentQuestion == 5) {
+                    eindtoetsNextButton.style.display = 'inline-block';
+                }
+            });
+        });
+
+        // Function to get correct answer
+        function getCorrectAnswer(level, question) {
+            const answers = {
+                '1': {
+                    '1': '50',
+                    '2': '25',
+                    '3': '50',
+                    '4': '12.5'
+                },
+                '2': {
+                    '1': '6',
+                    '2': '12.5',
+                    '3': '6',
+                    '4': '25'
+                },
+                '3': {
+                    '1': '25',
+                    '2': '16',
+                    '3': '31.25',
+                    '4': '3.5'
+                },
+                'eindtoets': {
+                    '1': '6.25',
+                    '2': '6',
+                    '3': '12.5',
+                    '4': '12',
+                    '5': '7.8125'
+                }
+            };
+            return answers[level][question];
+        }
+
+        // Function to show result
+        function showResult() {
+            const scoreText = document.getElementById('score-text');
+            const adviesText = document.getElementById('advies-text');
+            const percentage = (score / 17) * 100; // 4 questions per level (3 levels) + 5 in eindtoets = 17 total
+
+            scoreText.textContent = `Je score: ${score} van de 17.`;
+
+            if (percentage >= 80) {
+                adviesText.textContent = 'Geweldig werk! Je hebt de concepten goed begrepen.';
+            } else if (percentage >= 60) {
+                adviesText.textContent = 'Goed werk! Je kunt wat meer oefenen met moeilijkere problemen.';
+            } else {
+                adviesText.textContent = 'Je kunt wat meer oefenen met de basisconcepten. Probeer de levels opnieuw.';
+            }
+        }
+    </script>
+</body>
+</html>
